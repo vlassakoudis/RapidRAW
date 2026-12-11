@@ -33,6 +33,7 @@ mod metadata;
 mod platform;
 mod render;
 mod retouch;
+mod sd_import;
 mod video;
 
 use std::collections::HashMap;
@@ -779,6 +780,17 @@ pub fn run() {
             library::sidecars::set_rating_for_paths,
             library::sidecars::set_flag_for_paths,
             library::file_ops::import_files,
+            sd_import::sd_import_get_config,
+            sd_import::sd_import_save_config,
+            sd_import::sd_import_folder_exists,
+            sd_import::sd_import_list_cards,
+            sd_import::sd_import_scan_card,
+            sd_import::sd_import_list_photos,
+            sd_import::sd_import_thumbnail,
+            sd_import::sd_import_start,
+            sd_import::sd_import_resume_backup,
+            sd_import::sd_import_cancel,
+            sd_import::sd_import_eject,
             library::sidecars::create_virtual_copy,
             library::albums::get_albums,
             library::albums::save_albums,

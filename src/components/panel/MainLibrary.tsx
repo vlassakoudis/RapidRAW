@@ -43,6 +43,7 @@ import { useShortcut } from '../../hooks/useShortcuts';
 import SettingsPanel from './SettingsPanel';
 
 import LibraryGrid from './library/LibraryGrid';
+import { SdImportHomeButton, SdImportLibraryButton } from '../sdImport/SdImportButtons';
 import { JobsMenu } from './library/JobsMenu';
 import { SearchInput, ViewOptionsDropdown } from './library/LibraryHeader';
 
@@ -413,6 +414,7 @@ export default function MainLibrary(props: MainLibraryProps) {
                           <RefreshCw size={20} className="mr-2" /> {t('library.splash.continueSession')}
                         </Button>
                       )}
+                      {!props.isAndroid && <SdImportHomeButton />}
                       <div className="flex items-center gap-2">
                         <Button
                           className={`rounded-md grow flex justify-center items-center shadow-md h-11 transition-transform duration-200 hover:scale-[1.01] active:scale-[.98] ${
@@ -641,6 +643,7 @@ export default function MainLibrary(props: MainLibraryProps) {
                     <Users className="w-5 h-5" />
                   </Button>
                 )}
+                {!props.isAndroid && <SdImportLibraryButton />}
                 <Button
                   className="h-12 w-12 bg-transparent text-text-primary shadow-none p-0 flex items-center justify-center"
                   onClick={props.onGoHome}

@@ -114,6 +114,7 @@ import { isImmichAlbumId } from './utils/immichApi';
 import { guardWindowClose, watchWindowClose } from './utils/windowClose';
 import { MODAL_ROOT_ID } from './utils/modalRoot';
 import { useImmichEvents } from './hooks/useImmichEvents';
+import SdImportHost from './components/sdImport/SdImportHost';
 
 const DND_MEASURING = { droppable: { strategy: MeasuringStrategy.Always } };
 const LAYOUT_SENSOR_OPTIONS = { activationConstraint: { distance: 5 } };
@@ -1323,6 +1324,7 @@ function App() {
           </DndContext>
         </div>
         <ProjectThumbnails onRequestThumbnails={requestThumbnails} />
+        <SdImportHost handleSelectSubfolder={handleSelectSubfolder} refreshAllFolderTrees={refreshAllFolderTrees} />
         <AppModals
           handleImageSelect={handleImageSelect}
           handleMergeSettingsChange={handleMergeSettingsChange}
